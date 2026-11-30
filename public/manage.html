@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة — المِجمع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-top">
+      <div>
+        <h1 class="logo">المِجمع<span>.</span> <span style="font-size:18px;color:var(--muted)">لوحة الإدارة</span></h1>
+        <p class="tagline">المصادر، الجلب من RSS، والإحصاءات</p>
+      </div>
+      <div class="userbox"><a href="/">← العودة للأخبار</a> <span id="adminUser"></span></div>
+    </div>
+  </header>
+
+  <section id="adminLogin" class="card login hidden">
+    <h2 class="section">دخول المدير</h2>
+    <label>اسم المستخدم</label>
+    <input id="username" value="admin">
+    <label>كلمة المرور</label>
+    <input id="password" type="password" value="1234">
+    <div style="margin-top:14px"><button id="loginBtn">دخول</button></div>
+    <div id="loginError" class="error"></div>
+    <div class="demo">حساب المدير التجريبي: <b>admin</b> / <b>1234</b></div>
+  </section>
+
+  <div id="adminApp" class="hidden" style="margin-top:16px">
+    <div class="stats" id="stats"></div>
+
+    <section class="card" style="margin-bottom:16px">
+      <h2 class="section">جلب الأخبار من RSS</h2>
+      <p style="color:var(--muted);font-size:14px;margin-top:0">يجلب من كل المصادر النشطة، ويتجاهل المكرر (نفس الرابط أو نفس العنوان). مصدر واحد متعطل لا يوقف الباقين.</p>
+      <button id="ingestBtn">جلب الآن</button>
+      <span id="ingestStatus" style="margin-right:10px"></span>
+      <div id="ingestReport" style="margin-top:12px"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section">المصادر</h2>
+      <table>
+        <thead><tr><th>المصدر</th><th>رابط RSS</th><th>أخبار</th><th>آخر جلب</th><th>الحالة</th><th></th></tr></thead>
+        <tbody id="sourcesBody"></tbody>
+      </table>
+      <h3 style="margin-top:18px">إضافة مصدر جديد</h3>
+      <div class="formrow">
+        <input id="srcName" placeholder="اسم المصدر">
+        <input id="srcUrl" placeholder="https://example.com/rss.xml" style="flex:2">
+        <button id="addSourceBtn">إضافة</button>
+      </div>
+      <div id="sourceError" class="error"></div>
+    </section>
+  </div>
+
+  <footer>المِجمع — لوحة الإدارة (للمدير فقط).</footer>
+</div>
+<script src="/manage.js"></script>
+</body>
+</html>

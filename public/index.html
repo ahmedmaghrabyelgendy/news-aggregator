@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المِجمع — أخبار ومحتوى عربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="masthead-top">
+      <div>
+        <h1 class="logo">المِجمع<span>.</span></h1>
+        <p class="tagline">أخبار ومحتوى عربي — بحث ذكي، تصنيف تلقائي، واقتراحات لك</p>
+      </div>
+      <div class="userbox" id="userbox"></div>
+    </div>
+  </header>
+
+  <!-- Login (shown when logged out) -->
+  <section id="loginSection" class="card login hidden">
+    <h2 class="section">تسجيل الدخول</h2>
+    <label>اسم المستخدم</label>
+    <input id="username" value="reader" autocomplete="username">
+    <label>كلمة المرور</label>
+    <input id="password" type="password" value="1111" autocomplete="current-password">
+    <div style="margin-top:14px"><button id="loginBtn">دخول</button></div>
+    <div id="loginError" class="error"></div>
+    <div class="demo">
+      حسابات تجريبية (للتجربة فقط):<br>
+      قارئ: <b>reader</b> / <b>1111</b> &nbsp;—&nbsp; مدير: <b>admin</b> / <b>1234</b>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="breaking" id="breaking"><b>عاجل</b><span>جارٍ تحميل آخر خبر…</span></div>
+
+    <div class="searchrow">
+      <input id="searchInput" placeholder="ابحث… جرّب: أخبَار، الإقتصاد، الذكاء الاصطناعي">
+      <button id="searchBtn">بحث</button>
+      <button id="clearSearchBtn" class="ghost">مسح</button>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="layout">
+      <main>
+        <section class="card" id="recoSection" style="margin-bottom:16px">
+          <h2 class="section">مقترح لك <span class="sub" id="recoReason"></span></h2>
+          <div id="recoList"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="section" id="listTitle">أحدث الأخبار</h2>
+          <div id="articleList"></div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button id="prevPage" class="ghost small">السابق</button>
+            <span id="pageInfo" style="align-self:center;color:var(--muted);font-size:14px"></span>
+            <button id="nextPage" class="ghost small">التالي</button>
+          </div>
+        </section>
+
+        <section class="card detail hidden" id="detailSection" style="margin-top:16px">
+          <div id="detail"></div>
+        </section>
+
+        <section class="card hidden" id="bookmarksSection" style="margin-top:16px">
+          <h2 class="section">محفوظاتي</h2>
+          <div id="bookmarkList"></div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="card trending">
+          <h2 class="section">الأكثر قراءة</h2>
+          <ol id="trendingList"></ol>
+        </section>
+        <section class="card" style="margin-top:16px">
+          <h2 class="section">روابط</h2>
+          <p style="margin:0 0 8px"><button class="ghost small" id="showBookmarksBtn">محفوظاتي</button></p>
+          <p style="margin:0"><a href="/manage">لوحة الإدارة</a> (للمدير فقط)</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <footer>المِجمع — مجمّع أخبار عربي تجريبي. التصنيف والبحث بالمعالجة العربية الخفيفة (قواعد، لا تعلّم آلي).</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
